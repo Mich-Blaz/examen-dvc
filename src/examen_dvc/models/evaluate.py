@@ -22,11 +22,11 @@ def load_model(path_model : Path):
     bm = joblib.load(path_model / "best_model.joblib")
     return bm
 # On a pas besoin du scaler comme les données sont déjà scalé ! 
-
+ 
 def evaluate(input_raw_folder: Path,
              bm):
     xtest = pd.read_csv(input_raw_folder / "X_test_scaled.csv")
-    ytest = pd.read_csv(input_raw_folder / "y_test.csv")
+    ytest = pd.read_csv(input_raw_folder / "y_test.csv").squeeze()
     ypred = bm.predict(xtest)
     ms = {}
     for m,s in zip(["MSE","MAE",'R2'],[mean_squared_error,mean_absolute_error,r2_score]) :

@@ -12,9 +12,9 @@ def save_dataframes(X_train, X_test, y_train, y_test, output_folderpath):
         output_filepath = output_folderpath / f'{filename}.csv'
         file.to_csv(output_filepath, index=False)
 
-def transform_df_to_X_y(df):
+def transform_df_to_X_y(df): 
     X = df.drop(["date","silica_concentrate"],axis=1)
-    y = df.silica_concentrate 
+    y = df.silica_concentrate
     return X,y,X.shape[0]
 
 def prepare_data(input_raw_file: Path,

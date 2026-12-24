@@ -3,7 +3,7 @@ import numpy as np
 from pathlib import Path
 import logging
 import pickle
-from sklearn.linear_model import ElasticNet
+from sklearn.ensemble import HistGradientBoostingRegressor
 import joblib
 
 from examen_dvc.config.settings import load_config
@@ -22,9 +22,9 @@ def train(input_raw_folder: Path,
     xtrain = pd.read_csv(input_raw_folder / "X_train_scaled.csv")
     ytrain = pd.read_csv(input_raw_folder / "y_train.csv")
     params = {"random_state":seed} | params_best_model
-    elasticnet = ElasticNet(**params)
-    elasticnet.fit(xtrain,ytrain)
-    return elasticnet
+    model = HistGradientBoostingRegressor(**params)
+    model.fit(xtrain,ytrain.squeeze())
+    return model
 
 
 def main(input_raw_folder: Path,

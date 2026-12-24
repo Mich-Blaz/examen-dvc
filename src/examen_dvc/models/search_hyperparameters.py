@@ -4,7 +4,7 @@ from pathlib import Path
 import logging
 import pickle
 from sklearn.model_selection import GridSearchCV,KFold
-from sklearn.linear_model import ElasticNet
+from sklearn.ensemble import RandomForestRegressor
 import joblib
 
 from examen_dvc.config.settings import load_config
@@ -18,11 +18,11 @@ def train_gridsearch(input_raw_folder: Path,
                     seed: int,
                     n_cv:int):
     xtrain = pd.read_csv(input_raw_folder / "X_train_scaled.csv")
-    ytrain = pd.read_csv(input_raw_folder / "y_train.csv")
-    parameters = {'alpha':[0.01,0.2,1,1.5], 'l1_ratio':[0,0.5,1]}
-    elasticnet = ElasticNet(random_state = seed)
+    ytrain = pd.read_csv(input_raw_folder / "y_train.csv").squeeze()
+    parameters = {'n_estimators':[10,30,50,100,300], 'max_depth':[3,10]}
+    model = RandomForestRegressor(random_state = seed)
     cv = KFold(n_splits=n_cv, shuffle=True, random_state=seed)
-    grid = GridSearchCV(elasticnet,param_grid = parameters,cv = cv, scoring="neg_mean_squared_error")
+    grid = GridSearchCV(model,param_grid = parameters,cv = cv, scoring="neg_mean_squared_error")
     grid.fit(xtrain,ytrain)
     return grid
 
