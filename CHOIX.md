@@ -22,3 +22,9 @@ On voit que cela s'étale sur 5 mois à peu près mais l'intérêt ici est surto
 ![Image du cumsum par jour](assets/imgs/cumsum_per_day.png)
 
 ceci est configurable dans le config.yaml mais on pourrait changer par la suite (ce n'est pas vraiment ce qui semble être évalué dans cet examen)
+
+==> Choix de ne pas prendre la date comme une feature
+
+## Remarque
+
+Je suis l'énoncé donc je fais seulement processing sclaing sur les features inputs, on pourrait imaginer le faire également sur la sortie pour centréer et mise à l'échelle de l'output y 

@@ -3,4 +3,5 @@ path_preprocessed_data: ./data/processed_data
 path_model: ./models
 path_metrics: ./metrics
 bucket_file_url: https://datascientest-mlops.s3.eu-west-1.amazonaws.com/mlops_dvc_fr/raw.csv
+day_split_traintest: "2017-07-08"
 seed: 94

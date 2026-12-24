@@ -10,6 +10,7 @@ class Config(BaseModel):
     path_model: str
     path_metrics: str
     bucket_file_url: str
+    day_split_traintest: str
     seed: int
 
 def load_config():
