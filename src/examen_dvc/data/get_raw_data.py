@@ -8,6 +8,8 @@ def import_raw_data(raw_data_relative_path,
                     filename,
                     bucket_file_url):
     object_url = bucket_file_url
+    path_output = Path(raw_data_relative_path)
+    path_output.mkdir(exist_ok = True)
     output_file = os.path.join(raw_data_relative_path, filename)
     print(f'downloading {Path(object_url).name} as {os.path.basename(output_file)}')
     response = requests.get(object_url)
@@ -20,7 +22,7 @@ def import_raw_data(raw_data_relative_path,
     else:
         print(f'Error accessing the object {input_file}:', response.status_code)
                 
-def main(raw_data_relative_path="./data/raw", 
+def main(raw_data_relative_path="./data/raw_data", 
         filename = "raw.csv",
         bucket_file_url= "https://datascientest-mlops.s3.eu-west-1.amazonaws.com/mlops_dvc_fr/raw.csv"          
         ):

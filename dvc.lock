@@ -1,0 +1,130 @@
+schema: '2.0'
+stages:
+  loadraw:
+    cmd: uv run src/examen_dvc/data/get_raw_data.py
+    deps:
+    - path: config.yaml
+      hash: md5
+      md5: 4a4fa5d7511a2208073dbe54fed0ed21
+      size: 270
+    - path: src/examen_dvc/config/settings.py
+      hash: md5
+      md5: e4bdfd70e9e499d576f3506d8ad30f5d
+      size: 522
+    - path: src/examen_dvc/data/get_raw_data.py
+      hash: md5
+      md5: 69ff44fbd2e8ab03ea4042c98630b1d7
+      size: 1590
+    outs:
+    - path: data/raw_data
+      hash: md5
+      md5: 41dee78430cbebe25be9986bbb599d4a.dir
+      size: 333757
+      nfiles: 1
+  build_dataset:
+    cmd: uv run src/examen_dvc/data/build_dataset.py
+    deps:
+    - path: data/raw_data
+      hash: md5
+      md5: 41dee78430cbebe25be9986bbb599d4a.dir
+      size: 333757
+      nfiles: 1
+    - path: src/examen_dvc/data/build_dataset.py
+      hash: md5
+      md5: 7f955d36c4beac7a374e64bc16985688
+      size: 2302
+    outs:
+    - path: data/processed_data/X_test.csv
+      hash: md5
+      md5: f166e727c0bb4aa82a322379189c6a16
+      size: 56296
+    - path: data/processed_data/X_train.csv
+      hash: md5
+      md5: 6e8d4f22b5d25bced910cbc246952d3a
+      size: 208444
+    - path: data/processed_data/y_test.csv
+      hash: md5
+      md5: 52276ce1a44629800c8b984e66eb0a85
+      size: 6957
+    - path: data/processed_data/y_train.csv
+      hash: md5
+      md5: d610c37e3f21ca8afdbd3d21d88c81ea
+      size: 25843
+  scaling:
+    cmd: uv run src/examen_dvc/data/processed_scaling.py
+    deps:
+    - path: data/processed_data/X_train.csv
+      hash: md5
+      md5: 6e8d4f22b5d25bced910cbc246952d3a
+      size: 208444
+    - path: src/examen_dvc/data/processed_scaling.py
+      hash: md5
+      md5: 071a2dffebe1f08d17585eba2019dee7
+      size: 2160
+    outs:
+    - path: data/processed_data/X_test_scaled.csv
+      hash: md5
+      md5: 84de9bff090a5d3dc1b1b20559ac2221
+      size: 59774
+    - path: data/processed_data/X_train_scaled.csv
+      hash: md5
+      md5: 1177745715ce6704250ce867bb72cd91
+      size: 224021
+    - path: models/scaler.joblib
+      hash: md5
+      md5: de5f754e21337b40b3a9c4e203d4dd66
+      size: 1192
+  getbestparameters:
+    cmd: uv run src/examen_dvc/models/search_hyperparameters.py
+    deps:
+    - path: data/processed_data
+      hash: md5
+      md5: fe4259f23a2ff89603c1937854fd8f3e.dir
+      size: 582577
+      nfiles: 8
+    - path: src/examen_dvc/models/search_hyperparameters.py
+      hash: md5
+      md5: dca7f808424875450d028af4a1f727c6
+      size: 1845
+    outs:
+    - path: models/best_params.pkl
+      hash: md5
+      md5: 8a2cace7a2d0920c95018b0b36b7601f
+      size: 46
+  training:
+    cmd: uv run src/examen_dvc/models/training_model.py
+    deps:
+    - path: models/best_params.pkl
+      hash: md5
+      md5: 8a2cace7a2d0920c95018b0b36b7601f
+      size: 46
+    - path: src/examen_dvc/models/training_model.py
+      hash: md5
+      md5: e4c8f5a02abd21f2768e91426c3fc547
+      size: 1706
+    outs:
+    - path: models/best_model.joblib
+      hash: md5
+      md5: 9161dc891977a867b8dc0109f26a16fe
+      size: 1104
+  evaluation:
+    cmd: uv run src/examen_dvc/models/evaluate.py
+    deps:
+    - path: data/processed_data
+      hash: md5
+      md5: fe4259f23a2ff89603c1937854fd8f3e.dir
+      size: 582577
+      nfiles: 8
+    - path: models/best_model.joblib
+      hash: md5
+      md5: 9161dc891977a867b8dc0109f26a16fe
+      size: 1104
+    outs:
+    - path: data/predictions.csv
+      hash: md5
+      md5: 60b4abca0874bc6a863273ebffcf559d
+      size: 8583
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 958ed182005668abd115bc029c07fc5d
+      size: 81

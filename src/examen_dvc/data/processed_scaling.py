@@ -8,12 +8,14 @@ from sklearn.preprocessing import StandardScaler
 from examen_dvc.config.settings import load_config
 
 def save_dataframes(X_train, X_test, output_folderpath_data):
+    Path(output_folderpath_data).mkdir(exist_ok = True)
     # Save dataframes to their respective output file paths
     for file, filename in zip([X_train, X_test], ['X_train_scaled', 'X_test_scaled']):
         output_filepath = output_folderpath_data / f'{filename}.csv'
         file.to_csv(output_filepath, index=False)
 
 def save_model(scaler, output_folderpath_model):
+    Path(output_folderpath_model).mkdir(exist_ok = True)
     model_filename = output_folderpath_model / 'scaler.joblib'
     joblib.dump(scaler, model_filename)
 
@@ -23,8 +25,6 @@ def process_data(input_raw_file: Path):
     scaler = StandardScaler().set_output(transform="pandas")
     X_train_scaled = scaler.fit_transform(xtrain)
     X_test_scaled = scaler.transform(xtest)
-
-
     return X_train_scaled,X_test_scaled,scaler
 
 

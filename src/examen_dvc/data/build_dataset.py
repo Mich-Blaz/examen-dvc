@@ -7,6 +7,7 @@ from examen_dvc.config.settings import load_config
 
 def save_dataframes(X_train, X_test, y_train, y_test, output_folderpath):
     # Save dataframes to their respective output file paths
+    output_folderpath.mkdir(exist_ok = True)
     for file, filename in zip([X_train, X_test, y_train, y_test], ['X_train', 'X_test', 'y_train', 'y_test']):
         output_filepath = output_folderpath / f'{filename}.csv'
         file.to_csv(output_filepath, index=False)

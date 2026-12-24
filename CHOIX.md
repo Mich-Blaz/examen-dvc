@@ -30,3 +30,12 @@ ceci est configurable dans le config.yaml mais on pourrait changer par la suite 
  - Je suis l'énoncé scupuleusement donc je fais seulement processing sclaing sur les features inputs, on pourrait imaginer le faire également sur la sortie pour centréer et mise à l'échelle de l'output y 
  - Je pourrais nettement améliorer le code car je ne gère pas les types d'erreurs. 
  - Il pourrait y avoir de la déduplication de fonctions en les normalisant notamment pour enregistrer des fichiers type joblib ou dataframe
+ - Data leakage avec cette approche de construire le data set scalé avant de faire le grid search. On devrait construire plutot une pipeline avec Scaler dedans pour qu'à chaque fold, on prenne pas le elakage entre le fold gardé pour évaluer dans la boucle. 
+
+ On pourrait également voir pour utiliser une métric d'éval précise dans le grid searhc:
+
+ scoring="neg_mean_squared_error"
+
+  - j'aurais pas fait comme ça car la on écrit en dure le modele qu"on selectionne. A la limite un gridsearch qui refit après et engistrer seulement le best estimator
+
+  
