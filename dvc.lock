@@ -84,29 +84,29 @@ stages:
       nfiles: 8
     - path: src/examen_dvc/models/search_hyperparameters.py
       hash: md5
-      md5: 440ec1149077855fe5b89c52a248fe64
-      size: 1910
+      md5: 6e1d18e80ab741d5ba061260e0f4cc53
+      size: 1870
     outs:
     - path: models/best_params.pkl
       hash: md5
-      md5: ae81d64da3e01edf8f22aad6b2c45ae4
-      size: 76
+      md5: e96b3d482840d2458801301f02db81c5
+      size: 48
   training:
     cmd: uv run src/examen_dvc/models/training_model.py
     deps:
     - path: models/best_params.pkl
       hash: md5
-      md5: ae81d64da3e01edf8f22aad6b2c45ae4
-      size: 76
+      md5: e96b3d482840d2458801301f02db81c5
+      size: 48
     - path: src/examen_dvc/models/training_model.py
       hash: md5
-      md5: be189f8f86095521ee9759ec8f5d75af
-      size: 1735
+      md5: 7fe9bb1617e2f3625f518f592f0b5793
+      size: 1719
     outs:
     - path: models/best_model.joblib
       hash: md5
-      md5: dd2bc1ab856dd9aae7335cbd674ac305
-      size: 378752
+      md5: 7a1c73f25cb0caf93f6302b5fce4971f
+      size: 16277249
   evaluation:
     cmd: uv run src/examen_dvc/models/evaluate.py
     deps:
@@ -117,14 +117,14 @@ stages:
       nfiles: 8
     - path: models/best_model.joblib
       hash: md5
-      md5: dd2bc1ab856dd9aae7335cbd674ac305
-      size: 378752
+      md5: 7a1c73f25cb0caf93f6302b5fce4971f
+      size: 16277249
     outs:
     - path: data/predictions.csv
       hash: md5
-      md5: e85fb035aa7d5731928ec6cbbfdad542
-      size: 8599
+      md5: 768bb759eb8df0559e9e6784bb7c31ce
+      size: 8590
     - path: metrics/metrics.json
       hash: md5
-      md5: 4ffec4fa5d8e92756f6b019a77a19b2a
-      size: 82
+      md5: 5956c9a154da9a210734841ae85dc62f
+      size: 81

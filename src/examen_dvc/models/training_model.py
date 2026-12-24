@@ -3,7 +3,7 @@ import numpy as np
 from pathlib import Path
 import logging
 import pickle
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor
 import joblib
 
 from examen_dvc.config.settings import load_config
@@ -22,7 +22,7 @@ def train(input_raw_folder: Path,
     xtrain = pd.read_csv(input_raw_folder / "X_train_scaled.csv")
     ytrain = pd.read_csv(input_raw_folder / "y_train.csv")
     params = {"random_state":seed} | params_best_model
-    model = HistGradientBoostingRegressor(**params)
+    model = RandomForestRegressor(**params)
     model.fit(xtrain,ytrain.squeeze())
     return model
 
