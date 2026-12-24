@@ -1,0 +1,6 @@
+path_raw_data: ./data/raw_data
+path_preprocessed_data: ./data/processed_data
+path_model: ./models
+path_metrics: ./metrics
+bucket_file_url: https://datascientest-mlops.s3.eu-west-1.amazonaws.com/mlops_dvc_fr/raw.csv
+seed: 94
