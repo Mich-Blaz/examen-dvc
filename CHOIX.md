@@ -27,4 +27,6 @@ ceci est configurable dans le config.yaml mais on pourrait changer par la suite 
 
 ## Remarque
 
-Je suis l'énoncé donc je fais seulement processing sclaing sur les features inputs, on pourrait imaginer le faire également sur la sortie pour centréer et mise à l'échelle de l'output y 
+ - Je suis l'énoncé scupuleusement donc je fais seulement processing sclaing sur les features inputs, on pourrait imaginer le faire également sur la sortie pour centréer et mise à l'échelle de l'output y 
+ - Je pourrais nettement améliorer le code car je ne gère pas les types d'erreurs. 
+ - Il pourrait y avoir de la déduplication de fonctions en les normalisant notamment pour enregistrer des fichiers type joblib ou dataframe
