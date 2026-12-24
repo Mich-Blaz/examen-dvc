@@ -19,6 +19,6 @@ max             2017-09-08 15:00:00
 
 On voit que cela s'étale sur 5 mois à peu près mais l'intérêt ici est surtout de voir la distribution pour garder un ratio entre 70 et 80% 
 
-(Image du cumsum par jour)[assets/imgs/cumsum_per_day.png]
+![Image du cumsum par jour](assets/imgs/cumsum_per_day.png)
 
 ceci est configurable dans le config.yaml mais on pourrait changer par la suite (ce n'est pas vraiment ce qui semble être évalué dans cet examen)
